@@ -1,0 +1,12 @@
+name: probe
+on:
+  workflow_dispatch:
+    inputs:
+      t:
+        default: "360"
+jobs:
+  probe:
+    runs-on: [self-hosted, lr305]
+    timeout-minutes: ${{ fromJSON(inputs.t) }}
+    steps:
+      - run: echo job body at $(date +%s)
