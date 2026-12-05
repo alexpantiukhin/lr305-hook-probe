@@ -1,0 +1,12 @@
+name: sleeper
+on:
+  workflow_dispatch:
+    inputs:
+      s:
+        default: "40"
+jobs:
+  sleeper:
+    runs-on: [self-hosted, lr305]
+    timeout-minutes: 10
+    steps:
+      - run: date -u +%T; sleep ${{ inputs.s }}; date -u +%T
