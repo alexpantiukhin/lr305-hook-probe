@@ -1,12 +1,19 @@
 name: probe
+run-name: probe ${{ inputs.tag }}
 on:
   workflow_dispatch:
     inputs:
       t:
         default: "360"
+      label:
+        default: "lr305"
+      s:
+        default: "5"
+      tag:
+        default: "-"
 jobs:
   probe:
-    runs-on: [self-hosted, lr305]
+    runs-on: [self-hosted, "${{ inputs.label }}"]
     timeout-minutes: ${{ fromJSON(inputs.t) }}
     steps:
-      - run: echo job body at $(date +%s)
+      - run: echo job body at $(date +%s); sleep ${{ inputs.s }}; echo done at $(date +%s)
